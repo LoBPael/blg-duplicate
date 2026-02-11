@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Reservation - Boss Lupit Gupit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reservations.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">
+            <h2>Boss Lupit Gupit</h2>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="reservations-list.html">Reservations</a></li>
+                <li><a href="seats.html">Live Seats</a></li>
+                <li><a href="history.html">Service History</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <i class="fa-solid fa-user fa-lg"></i>
+            <div class="dropdown-menu">
+                <a href="#" class="dropdown-item" id="signOutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sign Out
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <button class="back-btn" onclick="window.location.href='dashboard.html'">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div>
+                <h1>Make a Reservation</h1>
+                <p class="subtitle">Fill out the form below to book your appointment</p>
+            </div>
+        </div>
+
+        <button class="btn-view-list" id="viewListBtn">
+            <i class="fa-solid fa-list"></i>
+            View My Reservations
+        </button>
+
+        <div class="form-card">
+            <!-- Service Recipient Name -->
+            <div class="form-group">
+                <label for="recipientName">
+                    <i class="fa-solid fa-user"></i> Service Recipient Name
+                </label>
+                <input type="text" 
+                       id="recipientName" 
+                       placeholder="Who is getting the service?" 
+                       required>
+            </div>
+
+            <!-- Choose Service -->
+            <div class="form-group">
+                <label for="serviceSelect">
+                    <i class="fa-solid fa-scissors"></i> Choose Service
+                </label>
+                <select id="serviceSelect" required>
+                    <option value="">Select a service</option>
+                </select>
+            </div>
+
+            <!-- Modern Cut Options (shown only when Modern Cut is selected) -->
+            <div id="modernCutOptions" class="form-group" style="display: none;">
+                <label for="modernCutType">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Modern Cut Type
+                </label>
+                <select id="modernCutType">
+                    <option value="">Select a style</option>
+                    <option value="Mullet">Mullet</option>
+                    <option value="Pompadour">Pompadour</option>
+                    <option value="Wolf Cut">Wolf Cut</option>
+                    <option value="Curtain Cut">Curtain Cut</option>
+                    <option value="Edgar Cut">Edgar Cut</option>
+                </select>
+            </div>
+
+            <!-- Add-ons Section -->
+            <div id="addonsSection" class="form-group" style="display: none;">
+                <label>
+                    <i class="fa-solid fa-plus-circle"></i> Add-ons (Optional)
+                </label>
+                <div id="addonsContainer">
+                    <p style="color: #666; font-style: italic; text-align: center;">
+                        Please select a base service first
+                    </p>
+                </div>
+            </div>
+
+            <!-- Choose Barber -->
+            <div class="form-group">
+                <label for="barberSelect">
+                    <i class="fa-solid fa-chair"></i> Choose Barber
+                </label>
+                <select id="barberSelect" required>
+                    <option value="">Select a barber</option>
+                </select>
+            </div>
+
+            <!-- Time -->
+            <div class="form-group">
+                <label for="timeInput">
+                    <i class="fa-solid fa-clock"></i> Time
+                </label>
+                <input type="time" id="timeInput" required>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="total-display">
+                Total: <span>₱0.00</span>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="terms-section">
+                <button type="button" class="btn-terms" id="termsBtn">
+                    <i class="fa-solid fa-book"></i>
+                    Read Reservation Rules (Required)
+                </button>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="agreeTerms" disabled>
+                    <span>I have read and agree to the reservation rules</span>
+                </label>
+            </div>
+
+            <!-- Confirm Button -->
+            <button class="btn-reserve" id="confirmBtn" disabled>
+                <i class="fa-solid fa-check"></i>
+                Confirm Reservation
+            </button>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-book"></i> Reservation Rules</h2>
+                <button class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Please read carefully before making a reservation</h3>
+                
+                <h4>1. Booking Policy</h4>
+                <p>All reservations must be made through this online system. Walk-ins are accepted but reservations have priority.</p>
+
+                <h4>2. Cancellation Policy</h4>
+                <p>Cancellations must be made at least 2 hours before your scheduled appointment. Repeated no-shows may result in booking restrictions.</p>
+
+                <h4>3. Late Arrival</h4>
+                <p>Please arrive on time. If you're more than 5 minutes late, your reservation may be cancelled and your seat given to walk-in customers.</p>
+
+                <h4>4. Payment</h4>
+                <p>Payment is due upon completion of service. We accept cash and major credit cards.</p>
+
+                <h4>5. Service Duration</h4>
+                <p>Estimated service times are provided as guidance. Actual duration may vary depending on hair type and chosen services.</p>
+
+                <h4>6. Barber Assignment</h4>
+                <p>While you can choose your preferred barber, we reserve the right to reassign in case of emergencies or barber unavailability.</p>
+
+                <h4>7. Hygiene Requirements</h4>
+                <p>All clients must maintain proper hygiene. We reserve the right to refuse service if hygiene standards are not met.</p>
+
+                <h4>8. Children Under 12</h4>
+                <p>Children under 12 must be accompanied by a parent or guardian throughout the service.</p>
+
+                <h4>9. Service Modifications</h4>
+                <p>Add-ons or service changes may be requested during your appointment, subject to barber availability and time constraints.</p>
+
+                <h4>10. Rescheduling</h4>
+                <p>If we need to reschedule your appointment (e.g., barber emergency), we will contact you immediately to find an alternative time.</p>
+
+                <p style="margin-top: 30px; text-align: center; font-style: italic; color: #666;">
+                    <strong>Scroll to the bottom to continue</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="reservations.js"></script>
+</body>
+</html>
